@@ -335,6 +335,10 @@ footer { margin: 2rem 0 1.25rem; display: flex; flex-wrap: wrap; gap: 0.5rem 1.2
     </div>
     <h2 id="cardTitle"></h2>
     <p class="card-body" id="cardBody"></p>
+     <a class="link-btn" id="cardLink" hidden
+   target="_blank" rel="noopener noreferrer">
+   Open your surprise 🎁
+</a>
     <div class="bonus" id="bonus" hidden>
       <button type="button" class="btn primary" id="bonusBtn">Ask Santa for a bonus surprise</button>
       <p class="bonus-out" id="bonusOut" hidden></p>
@@ -368,8 +372,20 @@ footer { margin: 2rem 0 1.25rem; display: flex; flex-wrap: wrap; gap: 0.5rem 1.2
   x: "To Adele, the prettiest and smartest girl on Santa's list 😏,\n\nHo ho ho!\n\nWell, well, well! Guess who made it to the very top of my nice list this year?\n\nThat's right, YOU!\n\nNow, I hear christmasnukas wanted to make this Christmas extra memorable for you. So, with a little help from elfnukai, we've prepared something just for you!\n\nBehind each day is a little surprise, and hopefully, each one will remind you that you're one of the best people on Earth. 😏😏\n\nSo, take your time, open each day, and let the Christmas magic unfold.\n\nMerry Christmas!\n\nWith a sleigh full of love and magic,\n\n🎅 Santa Claus\nNorth Pole Headquarters\nOfficial Keeper of Christmas Magic 🎄"
 },
     { t: "Joke", s: "Joke", h: "Warm-up joke", x: "What do elves learn in school?\n\nThe elf-abet." },
-    { t: "Story", s: "Story", h: "The Elf Who Checked Twice", x: "At the North Pole there is one very small elf whose only job is to check the Nice List twice.\n\nEvery year he stops at the same name. He reads it three times, sighs happily, and underlines it.\n\nThe head elf finally asked why. \"Some names,\" said the elf, \"just feel like they're already wrapped.\"\n\nThe name was {HER}. The head elf nodded, wrote nothing down, and went to make hot chocolate." },
-    { t: "Joke", s: "Joke", h: "Breakfast at the North Pole", x: "What do snowmen eat for breakfast?\n\nFrosted flakes." },
+{
+  t: "",
+  s: "",
+  h: "",
+  x: "",
+  url: "https://tinyurl.com/brbrbrbrb1"
+},
+     {
+  t: "",
+  s: "",
+  h: "",
+  x: "",
+  url: "https://tinyurl.com/oushii"
+},
     { t: "Voice note", s: "Voice", nb: true, h: "A Voice Note from {YOU}", x: "Today's door is a voice note from {YOU}.\n\nIt is on its way to you, so check your messages and press play somewhere quiet. Headphones recommended." },
     { t: "Story", s: "Story", h: "The Snowman Who Moved Indoors", x: "One year a very confident snowman moved into a living room. He lasted about eleven minutes.\n\nBut in those eleven minutes he wore a scarf, ate half a carrot, and had the best time of his life.\n\nThe moral: some things are worth doing even if they melt. Especially if someone is laughing nearby." },
     { t: "Joke", s: "Joke", h: "Detective Santa", x: "What do you get when you cross Santa with a detective?\n\nSanta Clues." },
@@ -460,6 +476,15 @@ footer { margin: 2rem 0 1.25rem; display: flex; flex-wrap: wrap; gap: 0.5rem 1.2
     $("cardNum").textContent = "Door " + n + " of " + DOORS.length;
     $("cardTitle").textContent = fill(d.h);
     $("cardBody").textContent = fill(d.x);
+     var giftLink = $("cardLink");
+
+if (d.url) {
+  giftLink.href = d.url;
+  giftLink.hidden = false;
+} else {
+  giftLink.hidden = true;
+  giftLink.removeAttribute("href");
+}
     $("bonusOut").textContent = "";
     $("bonusOut").hidden = true;
     $("bonus").hidden = !sampleFn || !!d.nb;
